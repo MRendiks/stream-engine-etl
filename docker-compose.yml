@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  engine:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: base_engine_etl
+    restart: unless-stopped
+    env_file:
+      - ./source/.env
+    command: ["-c", "example_config_id", "-l", "INFO"]
+    volumes:
+      - ./source:/app
+    networks:
+      - engine-network
+
+networks:
+  engine-network:
+    driver: bridge
